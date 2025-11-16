@@ -1,0 +1,8 @@
+<h1>Daftar Kursus</h1>
+<ul>
+  {% for course in courses %}
+    <li><a href="{{ course.id }}/">{{ course.title }}</a></li>
+  {% empty %}
+    <li>Belum ada kursus</li>
+  {% endfor %}
+</ul>

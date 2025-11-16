@@ -1,0 +1,11 @@
+<h2>{{ course.title }}</h2>
+<p>{{ course.description }}</p>
+
+<h3>Konten:</h3>
+<ul>
+  {% for c in contents %}
+    <li>{{ c.title }}</li>
+  {% empty %}
+    <li>Belum ada konten</li>
+  {% endfor %}
+</ul>
