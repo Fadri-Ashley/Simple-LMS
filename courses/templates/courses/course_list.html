@@ -1,8 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
 <h1>Daftar Kursus</h1>
-<ul>
-  {% for course in courses %}
-    <li><a href="{{ course.id }}/">{{ course.title }}</a></li>
-  {% empty %}
-    <li>Belum ada kursus</li>
-  {% endfor %}
-</ul>
+
+{% if courses %}
+  <ul>
+    {% for course in courses %}
+      <li>
+        <a href="{% url 'course_detail' course.id %}">{{ course.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Belum ada kursus.</p>
+{% endif %}
+
+{% endblock %}

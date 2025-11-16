@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ content.title }}</h2>
+
+<div class="content-box">
+  {{ content.content|linebreaks }}
+</div>
+
+{% if is_member %}
+
+  {% if completion.is_completed %}
+    <p><strong>Konten ini sudah kamu selesaikan ✔</strong></p>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="complete">Tandai Selesai</button>
+    </form>
+  {% endif %}
+
+{% else %}
+  <p>Kamu harus mengikuti kursus untuk melihat konten.</p>
+{% endif %}
+
+<hr>
+
+<h3>Komentar</h3>
+
+{% if is_member %}
+  <form method="post">
+    {% csrf_token %}
+    <textarea name="comment" placeholder="Tulis komentar..."></textarea><br>
+    <button type="submit" name="add_comment">Kirim</button>
+  </form>
+{% endif %}
+
+<ul>
+  {% for c in comments %}
+    <li><strong>{{ c.user.username }}</strong>: {{ c.comment }}</li>
+  {% empty %}
+    <li>Belum ada komentar.</li>
+  {% endfor %}
+</ul>
+
+<p><a href="{% url 'course_detail' course.id %}">← Kembali</a></p>
+
+{% endblock %}

@@ -1,11 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
 <h2>{{ course.title }}</h2>
 <p>{{ course.description }}</p>
 
-<h3>Konten:</h3>
-<ul>
-  {% for c in contents %}
-    <li>{{ c.title }}</li>
-  {% empty %}
-    <li>Belum ada konten</li>
-  {% endfor %}
-</ul>
+<hr>
+
+{% if user.is_authenticated %}
+  
+  {% if is_member %}
+    <p><strong>Kamu sudah mengikuti kursus ini.</strong></p>
+  {% else %}
+    <form action="{% url 'enroll_course' course.id %}" method="post">
+      {% csrf_token %}
+      <button type="submit">Ikuti Kursus</button>
+    </form>
+  {% endif %}
+
+{% else %}
+  <p>Silakan login untuk mengikuti kursus.</p>
+{% endif %}
+
+<hr>
+
+<h3>Konten Kursus</h3>
+{% if contents %}
+  <ul>
+    {% for c in contents %}
+      <li>
+        <a href="{% url 'content_detail' course.id c.id %}">
+          {{ c.order }}. {{ c.title }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Belum ada konten.</p>
+{% endif %}
+
+<p><a href="{% url 'course_list' %}">← Kembali</a></p>
+
+{% endblock %}
