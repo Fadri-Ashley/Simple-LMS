@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Instructor Panel</h2>
+
+<p><a href="{% url 'add_course' %}">+ Tambah Kursus</a></p>
+
+<h3>Daftar Kursus:</h3>
+<ul>
+  {% for c in courses %}
+    <li>
+      {{ c.title }} —
+      <a href="{% url 'add_content' c.id %}">Tambah Konten</a>
+    </li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

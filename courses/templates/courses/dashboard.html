@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Dashboard Saya</h2>
+
+{% for p in progress_list %}
+  <div style="margin-bottom:20px;">
+    <strong>{{ p.course.title }}</strong><br>
+    {{ p.completed }} / {{ p.total }} selesai
+
+    <div style="width:300px; height:10px; background:#ccc;">
+      <div style="height:10px; width:{{ p.progress }}%; background:#4caf50;"></div>
+    </div>
+  </div>
+{% endfor %}
+
+{% endblock %}

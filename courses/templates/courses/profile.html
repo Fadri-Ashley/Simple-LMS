@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Profil Saya</h2>
+
+<p>Username: {{ user.username }}</p>
+<p>Email: {{ user.email }}</p>
+
+<h3>Kursus yang Diikuti:</h3>
+
+<ul>
+  {% for m in member_courses %}
+    <li>{{ m.course.title }}</li>
+  {% empty %}
+    <li>Belum mengikuti kursus.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

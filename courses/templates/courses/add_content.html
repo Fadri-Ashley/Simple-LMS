@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tambah Konten ke: {{ course.title }}</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <input type="text" name="title" placeholder="Judul" style="width:100%;"><br><br>
+
+  <textarea name="content" placeholder="Isi konten"></textarea><br><br>
+
+  <input type="number" name="order" placeholder="Urutan"><br><br>
+
+  <button type="submit">Tambah</button>
+</form>
+
+{% endblock %}
